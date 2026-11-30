@@ -182,6 +182,11 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+/* A focused field with an error keeps the error colour instead of turning blue */
+input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--color-field-error);
+}
+
 /* ---------- Forms ---------- */
 
 .form {
@@ -284,7 +289,8 @@ input[aria-invalid="true"] {
     flex: 1;
   }
 
-  nav .button {
+  /* Stretch nav buttons only when there is more than one (not a lone "Back to users") */
+  nav:has(.button ~ .button) .button {
     flex: 1 1 100%;
   }
 }
