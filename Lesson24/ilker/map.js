@@ -267,8 +267,11 @@ const usersExercise8 = [
     age: 23,
     email: 'sophia@example.com',
   },
-];  const userEmails = usersExercise8.map((user) => user.email);
-    console.log('EX. 8', userEmails);
+];
+
+const userEmails = usersExercise8.map((user) => user.email);
+console.log('EX. 8', userEmails);
+
 // Exercise 9:
 // Given an array of objects representing books, extract an array of book titles and authors using .map().
 const booksExercise9 = [

@@ -49,7 +49,7 @@ const elementCounts = elements.reduce((accumulator, currentValue) => {
 }, {});
 // {} => {a : 1} => {a : 1, b: 1} => {a : 2, b: 1} => {a : 2, b: 1, c: 1} => {a : 2, b: 2, c: 1} => {a : 3, b: 2, c: 1}
 
-console.log(elementCounts); // Output: { a: 3, b: 2, c: 1 }
+console.log('Ex. 3', elementCounts); // Output: { a: 3, b: 2, c: 1 }
 
 
 // Exercise 4:
@@ -78,7 +78,7 @@ const uniqueCount = numbers.reduce((accumulator, currentValue) => {
   return accumulator;
 }, []).length;
 
-console.log(uniqueCount); // Output: 5
+console.log('Ex. 5', uniqueCount); // Output: 5
 
 
 
