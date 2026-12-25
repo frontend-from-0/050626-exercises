@@ -20,6 +20,7 @@ const statusMessage = document.getElementById('statusMessage');
 fetchButton.addEventListener('click', fetchUsers);
 
 function fetchUsers() {
+  usersContainer.innerHTML = '';
   fetch('https://dummyjson.com/users')
     .then((res) => {
       console.log(res);
