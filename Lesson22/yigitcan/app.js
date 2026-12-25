@@ -59,6 +59,8 @@ const btnGroup = document.createElement("div");
     })
     .catch((error) => {
       console.error(error);
+      statusMessage.textContent = 'Could not load users. Please try again.';
+      statusMessage.classList.remove('hidden');
     });
 }
 
