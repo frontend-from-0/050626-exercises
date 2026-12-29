@@ -20,63 +20,47 @@ fetchButton.addEventListener('click', fetchUsers);
 
 function fetchUsers() {
   fetch('https://dummyjson.com/users')
-    console.log(window);
-
-const searchUrl = window.location.search;
-const searchParams = new URLSearchParams(searchUrl);
-const userId = searchParams.get('userId');
-
-if (!userId) {
-  console.log('Not sure what user to update!!!');
-}
-
-const updateUserForm = document.getElementById('updateUserForm');
-const firstNameInput = document.getElementById('firstName');
-const statusMessage = document.getElementById('statusMessage');
-
-fetch(`https://dummyjson.com/users/${userId}`)
-  .then((res) => {
-    if (!res.ok) {
-      throw new Error(`Failed to fetch user, status: ${res.status}`);
-    }
-    return res.json();
-  })
-  .then((data) => {
-    firstNameInput.value = data.firstName;
-  })
-  .catch((error) => {
-    console.error('Error fetching user:', error);
-  });
-
-updateUserForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const firstName = firstNameInput.value.trim();
-
-  if (!firstName) {
-    statusMessage.textContent = 'Please fill in the field.';
-    statusMessage.classList.remove('hidden');
-    return;
-  }
-
-  fetch(`https://dummyjson.com/users/${userId}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ firstName }),
-  })
-    .then((res) => {
-      if (!res.ok) {
-        throw new Error(`Failed updating user, status: ${res.status}`);
-      }
-      return res.json();
-    })
+    .then((res) => res.json())
     .then((data) => {
-      statusMessage.textContent = `User successfully updated! First name: ${data.firstName}; id: ${data.id}`;
-      statusMessage.classList.remove('hidden');
+      usersContainer.innerHTML = '';
+
+      for (const user of data.users) {
+        const li = document.createElement('li');
+        li.textContent = `${user.firstName} ${user.lastName} `;
+
+        const updateLink = document.createElement('a');
+        updateLink.href = `./pages/update.html?userId=${user.id}`;
+        updateLink.textContent = 'Güncelle';
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Sil';
+        deleteButton.addEventListener('click', () => {
+          deleteUser(user.id, li);
+        });
+
+        li.appendChild(updateLink);
+        li.appendChild(deleteButton);
+        usersContainer.appendChild(li);
+      }
     })
     .catch((error) => {
-      statusMessage.textContent = error.message;
-      statusMessage.classList.remove('hidden');
-      console.error(error);
+      console.error('Error fetching users:', error);
     });
-});
+}
+
+function deleteUser(id, liElement) {
+  fetch(`https://dummyjson.com/users/${id}`, {
+    method: 'DELETE',
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      console.log('Deleted user:', data);
+      if (liElement) {
+        liElement.remove();
+      }
+    })
+    .catch((error) => {
+      console.error('Error deleting user:', error);
+    });
+}
