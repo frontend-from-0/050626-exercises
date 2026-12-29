@@ -359,6 +359,34 @@ console.log('-------------------------');
      and checks if it starts with "https" using .startsWith().
    - Log "Secure connection" if true, otherwise "Unsecure connection".
 */
+function checkProtocol(url) {
+  // Validate the input type
+  if (typeof url !== 'string') {
+    console.log('Invalid input type. Please provide a URL as a string and try again.');
+    return;
+  }
+
+  // Normalize the URL
+  const lowerUrl = url.toLowerCase();
+
+  // Check the URL protocol
+  if (lowerUrl.startsWith('https')) {
+    console.log('Secure connection');
+  } else {
+    console.log('Unsecure connection');
+  }
+}
+
+console.log('Ex. 11. - URL Protocol Checker');
+
+// Test cases
+checkProtocol("https://freecodecamp.com");
+checkProtocol("HTTP://hacettepe.example.com");
+checkProtocol("HTTPS://developer.chrome.org");
+checkProtocol(12345);
+checkProtocol();
+
+console.log('-------------------------');
 
 /*
 12. Switch: Day of the Week
@@ -370,6 +398,63 @@ console.log('-------------------------');
      - Log the matched day or "Invalid day" if out of range.
 */
 
+function getDayOfWeek(num) {
+  // Validate the input type
+  if (typeof num !== 'number') {
+    console.log('Invalid input type. Please provide a number and try again.');
+    return;
+  }
+
+  // Match the number to a weekday
+  switch (num) {
+    case 1:
+      console.log('Monday');
+      break;
+    case 2:
+      console.log('Tuesday');
+      break;
+    case 3:
+      console.log('Wednesday');
+      break;
+    case 4:
+      console.log('Thursday');
+      break;
+    case 5:
+      console.log('Friday');
+      break;
+    case 6:
+      console.log('Saturday');
+      break;
+    case 7:
+      console.log('Sunday');
+      break;
+    default:
+      console.log('Invalid day');
+  }
+}
+
+console.log('Ex. 12. - Day of the Week');
+
+// Valid input tests
+getDayOfWeek(2);
+getDayOfWeek(1);
+getDayOfWeek(7);
+
+// Out-of-range tests
+getDayOfWeek(0);
+getDayOfWeek(8);
+
+// Non-integer test
+getDayOfWeek(2.5);
+
+// Invalid input type test
+getDayOfWeek('3');
+
+// Missing argument test
+getDayOfWeek();
+
+console.log('-------------------------');
+
 // value == value
 /// value and type === value and type
 
@@ -380,12 +465,102 @@ console.log('-------------------------');
    - Log the repeated result.
 */
 
+function repeatWord(word, times) {
+  // Validate the input types
+  if (typeof word !== 'string' || typeof times !== 'number') {
+    console.log('Invalid input type. Please provide a string and a number.');
+    return;
+  }
+
+  // Validate the repeat count
+  if (!Number.isInteger(times) || times < 0) {
+    console.log('Invalid repeat count. Please provide a non-negative integer.');
+    return;
+  }
+
+  // Repeat the word and display the result
+  const result = word.repeat(times);
+  console.log(result);
+}
+
+console.log('Ex. 13. - Repeat Word');
+
+// Valid input tests
+repeatWord("LATTE ", 3);
+repeatWord("JavaScript ", 2);
+repeatWord("avocado ", 4);
+
+// Boundary value tests
+repeatWord('Coffee', 0);
+repeatWord('Developer', 1);
+
+// Invalid repeat count tests
+repeatWord('Recipe', -2);
+repeatWord('HTML', 2.5);
+
+// Invalid input type tests
+repeatWord(123, 3);
+repeatWord('CSS', '3');
+
+// Missing argument tests
+repeatWord('GitHub');
+repeatWord();
+
+console.log('-------------------------');
+
 /*
 14. Replace Substring
    - Define a function `censorWord(sentence, target)` that replaces `target`
      with "****" (use .replaceAll() or multiple .replace()).
    - Log the censored sentence.
 */
+
+function censorWord(sentence, target) {
+  // Validate the input types
+  if (typeof sentence !== 'string' || typeof target !== 'string') {
+    console.log('Invalid input type. Both sentence and target must be strings.');
+    return;
+  }
+
+  // Prevent empty or whitespace-only targets
+  if (target.trim() === '') {
+    console.log('Invalid target. The target word cannot be empty.');
+    return;
+  }
+
+  // Replace all matching occurrences
+  const result = sentence.replaceAll(target, '****');
+  console.log(result);
+}
+
+console.log('Ex. 14. - Censor Word');
+
+// Valid input tests
+censorWord("Coffee latte and coffee cake", "coffee");
+censorWord("Learn HTML, practice HTML", "HTML");
+
+// Case sensitivity test
+censorWord('Latte latte LATTE', 'latte');
+
+// No-match test
+censorWord('Avocado salad', 'coffee');
+
+// Empty sentence test
+censorWord('', 'coffee');
+
+// Invalid target tests
+censorWord('Recipe', '');
+censorWord('JavaScript', '   ');
+
+// Invalid input type tests
+censorWord(123, 'coffee');
+censorWord('HTML', 123);
+
+// Missing argument tests
+censorWord('GitHub');
+censorWord();
+
+console.log('-------------------------');
 
 /*
 15. Check First Character (if-else)
@@ -394,12 +569,106 @@ console.log('-------------------------');
    - Log "Starts with A" or "Does not start with A".
 */
 
+function startsWithA(str) {
+  // Validate the input type
+  if (typeof str !== 'string') {
+    console.log('Invalid input type. Please provide a string.');
+    return;
+  }
+
+  // Check the first character (case-sensitive)
+  if (str.charAt(0) === 'A') {
+    console.log('Starts with A');
+  } else {
+    console.log('Does not start with A');
+  }
+}
+
+console.log('Ex. 15. - Starts With A');
+
+// Valid input tests
+startsWithA("Avocado");
+startsWithA("Application");
+startsWithA("Latte");
+
+// Case sensitivity tests
+startsWithA('avocado');
+startsWithA('APPLE');
+
+// Edge case tests
+startsWithA('');
+startsWithA('A');
+startsWithA(' Apple');
+
+// Invalid input type tests
+startsWithA(123);
+startsWithA(null);
+
+// Missing argument test
+startsWithA();
+
+console.log('-------------------------');
+
 /*
 16. Slice Last N Characters
    - Define a function `sliceLastN(text, n)` that uses .slice(-n) to extract
      the last `n` characters of `text`.
    - Log the result.
 */
+
+function sliceLastN(text, n) {
+  // Validate the input types
+  if (typeof text !== 'string' || typeof n !== 'number') {
+    console.log('Invalid input type. Please provide a string and a number.');
+    return;
+  }
+
+  // Validate the character count
+  if (!Number.isInteger(n) || n < 0) {
+    console.log('Invalid character count. Please provide a non-negative integer.');
+    return;
+  }
+
+  // Handle zero separately because slice(-0) returns the entire string
+  if (n === 0) {
+    console.log('');
+    return;
+  }
+
+  // Extract the last n characters
+  const result = text.slice(-n);
+  console.log(result);
+}
+
+console.log('Ex. 16. - Slice Last N');
+
+// Valid input tests
+sliceLastN("Gaziantep", 3);
+sliceLastN("Phılıps", 4);
+sliceLastN("toyotacorolla", 5);
+
+// Boundary value tests
+sliceLastN('Coffee', 0);
+sliceLastN('Coffee', 1);
+sliceLastN('Coffee', 6);
+
+// Edge case tests
+sliceLastN('HTML', 10);
+sliceLastN('', 3);
+
+// Invalid character count tests
+sliceLastN('Recipe', -2);
+sliceLastN('CSS', 2.5);
+
+// Invalid input type tests
+sliceLastN(123, 2);
+sliceLastN('GitHub', '3');
+
+// Missing argument tests
+sliceLastN('Developer');
+sliceLastN();
+
+console.log('-------------------------');
 
 /*
 17. Switch: Grade Checker
@@ -412,12 +681,134 @@ console.log('-------------------------');
    - Log the grade.
 */
 
+function gradeChecker(score) {
+  // Validate the numeric input
+  if (typeof score !== 'number' || !Number.isFinite(score)) {
+    console.log('Invalid input. Please provide a finite numeric score.');
+    return;
+  }
+
+  // Validate the permitted score range
+  if (score < 0 || score > 100) {
+    console.log('Invalid score. Please enter a value between 0 and 100.');
+    return;
+  }
+
+  // Assign a grade based on the score
+  if (score >= 90) {
+    console.log('A');
+  } else if (score >= 80) {
+    console.log('B');
+  } else if (score >= 70) {
+    console.log('C');
+  } else if (score >= 60) {
+    console.log('D');
+  } else {
+    console.log('F');
+  }
+}
+
+console.log('Ex. 17. - Grade Checker');
+
+// Valid input tests
+gradeChecker(95);
+gradeChecker(85);
+gradeChecker(75);
+gradeChecker(65);
+gradeChecker(45);
+
+// Boundary value tests
+gradeChecker(100);
+gradeChecker(90);
+gradeChecker(89);
+gradeChecker(80);
+gradeChecker(79);
+gradeChecker(70);
+gradeChecker(69);
+gradeChecker(60);
+gradeChecker(59);
+gradeChecker(0);
+
+// Decimal score test
+gradeChecker(89.5);
+
+// Out-of-range tests
+gradeChecker(-5);
+gradeChecker(105);
+
+// Invalid numeric value tests
+gradeChecker(NaN);
+gradeChecker(Infinity);
+
+// Invalid input type tests
+gradeChecker('85');
+gradeChecker(null);
+
+// Missing argument test
+gradeChecker();
+
+console.log('-------------------------');
+
 /*
 18. Character Replacement
    - Define a function `replaceCharacter(str, oldChar, newChar)` that uses .replaceAll()
      (or a loop) to swap all occurrences of oldChar with newChar.
    - Log the result.
 */
+
+function replaceCharacter(str, oldChar, newChar) {
+  // Validate input types
+  if (typeof str !== 'string' || typeof oldChar !== 'string' || typeof newChar !== 'string') {
+    console.log('Invalid input type. All arguments must be strings.');
+    return;
+  }
+
+  // Validate single-character arguments
+  if (oldChar.length !== 1 || newChar.length !== 1) {
+    console.log('Invalid character length. Please provide exactly one character for each replacement argument.');
+    return;
+  }
+
+  // Replace all occurrences of the specified character
+  const result = str.replaceAll(oldChar, newChar);
+  console.log(result);
+}
+
+console.log('Ex. 18. - Character Replacement');
+
+// Valid input tests
+replaceCharacter('coffee_latte', '_', '-');
+replaceCharacter('JavaScript', 'a', 'A');
+replaceCharacter('pineapple', 'p', '*');
+replaceCharacter('HTML2026', '2', 'X');
+replaceCharacter('banana', 'a', 'o');
+
+// Case-sensitive replacement test
+replaceCharacter('Latte latte LATTE', 'L', 'C');
+
+// No-match test
+replaceCharacter('Avocado', 'z', 'x');
+
+// Edge case tests
+replaceCharacter('', 'a', 'b');
+replaceCharacter('A', 'A', 'B');
+replaceCharacter('Coffee', 'f', 'f');
+
+// Invalid character length tests
+replaceCharacter('Recipe', '', 'x');
+replaceCharacter('JavaScript', 'a', 'XY');
+replaceCharacter('Developer', 'ev', 'x');
+
+// Invalid input type tests
+replaceCharacter(123, '1', 'x');
+replaceCharacter('HTML', 1, 'x');
+replaceCharacter('CSS', 'S', 2);
+
+// Missing argument tests
+replaceCharacter('GitHub', 'G');
+replaceCharacter();
+
+console.log('-------------------------');
 
 /*
 19. Capitalize First Letter
@@ -429,6 +820,52 @@ console.log('-------------------------');
    - Log the result for at least two different strings.
 */
 
+function capitalizeFirst(text) {
+  // Validate the input type
+  if (typeof text !== 'string') {
+    console.log('Invalid input type. Please provide a string.');
+    return;
+  }
+
+  // Capitalize the first character
+  const firstLetter = text.charAt(0).toUpperCase();
+
+  // Preserve the remaining characters
+  const remainingText = text.slice(1);
+
+  // Combine both parts
+  const result = firstLetter + remainingText;
+  console.log(result);
+}
+
+console.log('Ex. 19. - Capitalize First Letter');
+
+// Valid input tests
+capitalizeFirst("learning JavaScript");
+capitalizeFirst("pineapple smoothie");
+capitalizeFirst("coffee latte");
+capitalizeFirst("frontend developer");
+
+// Case preservation tests
+capitalizeFirst('jAVASCRIPT');
+capitalizeFirst('Coffee Latte');
+
+// Edge case tests
+capitalizeFirst('');
+capitalizeFirst('a');
+capitalizeFirst('123abc');
+capitalizeFirst(' hello');
+
+// Invalid input type tests
+capitalizeFirst(123);
+capitalizeFirst(null);
+capitalizeFirst(true);
+
+// Missing argument test
+capitalizeFirst();
+
+console.log('-------------------------');
+
 /*
 20. Switch: Traffic Light
    - Define a function `trafficLight(color)` that uses a switch statement:
@@ -437,6 +874,62 @@ console.log('-------------------------');
      - "green" -> log: "Go"
      - anything else -> "Invalid color"
 */
+
+function trafficLight(color) {
+  // Validate the input type
+  if (typeof color !== 'string') {
+    console.log('Invalid input type. Please provide a color name as a string.');
+    return;
+  }
+
+  // Normalize the color name
+  const normalizedColor = color.toLowerCase();
+
+  // Determine the traffic light message
+  switch (normalizedColor) {
+    case 'red':
+      console.log('Stop');
+      break;
+    case 'yellow':
+      console.log('Caution');
+      break;
+    case 'green':
+      console.log('Go');
+      break;
+    default:
+      console.log('Invalid color');
+  }
+}
+
+console.log('Ex. 20. - Traffic Light');
+
+// Valid input tests
+trafficLight('red');
+trafficLight('yellow');
+trafficLight('green');
+
+// Case-insensitive tests
+trafficLight("RED");
+trafficLight("Yellow");
+trafficLight("GrEeN");
+
+// Invalid color tests
+trafficLight('purple');
+trafficLight('blue');
+
+// Edge case tests
+trafficLight('');
+trafficLight(' red ');
+
+// Invalid input type tests
+trafficLight(123);
+trafficLight(null);
+trafficLight(true);
+
+// Missing argument test
+trafficLight();
+
+console.log('-------------------------');
 
 /*
 21. Check String Length (if-else)
