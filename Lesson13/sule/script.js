@@ -214,6 +214,12 @@ function compareNumbers(a, b) {
     return;
   }
 
+  // Reject NaN values
+  if (Number.isNaN(a) || Number.isNaN(b)) {
+    console.log('Invalid numeric value. NaN cannot be compared.');
+    return;
+  }
+
   // Compare the numbers
   if (a > b) {
     console.log('a is bigger');
@@ -286,6 +292,12 @@ function truncateString(text, maxLength) {
   // Validate the input types
   if (typeof text !== 'string' || typeof maxLength !== 'number') {
     console.log('Invalid input type. Please provide a string and a numeric maximum length.');
+    return;
+  }
+
+  // Validate the maximum length
+  if (!Number.isInteger(maxLength) || maxLength < 0) {
+    console.log('Invalid maximum length. Please provide a non-negative integer.');
     return;
   }
 
@@ -938,6 +950,49 @@ console.log('-------------------------');
    - Log "Long string" or "Short string".
 */
 
+function isLongString(str) {
+  // Validate the input type
+  if (typeof str !== 'string') {
+    console.log('Invalid input type. Please provide a string.');
+    return;
+  }
+
+  // Classify the string based on its length
+  if (str.length > 10) {
+    console.log('Long string');
+  } else {
+    console.log('Short string');
+  }
+}
+
+console.log('Ex. 21. - Check String Length');
+
+// Valid input tests
+isLongString("Pineapple smoothie");
+isLongString("Software developer");
+isLongString("coffee");
+isLongString("Avocado ");
+
+// Boundary value tests
+isLongString('Pineapple'); // 9 characters
+isLongString('JavaScript'); // 10 characters
+isLongString('CoffeeLatte'); // 11 characters
+
+// Edge case tests
+isLongString('');
+isLongString('A');
+isLongString('           ');
+
+// Invalid input type tests
+isLongString(123);
+isLongString(null);
+isLongString(true);
+
+// Missing argument test
+isLongString();
+
+console.log('-------------------------');
+
 /*
 22. Convert to Lowercase Then Check
    - Define a function `isSpam(text)` that converts the text to lowercase
@@ -945,6 +1000,56 @@ console.log('-------------------------');
    - If it does, log "This text is spam."
    - Otherwise, log "This text is not spam."
 */
+
+function isSpam(text) {
+  // Validate the input type
+  if (typeof text !== 'string') {
+    console.log('Invalid input type. Please provide a string.');
+    return;
+  }
+
+  // Normalize the text
+  const lowerText = text.toLowerCase();
+
+  // Check whether the text contains the keyword
+  if (lowerText.includes('spam')) {
+    console.log('This text is spam.');
+  } else {
+    console.log('This text is not spam.');
+  }
+}
+
+console.log('Ex. 22. - Spam Detection');
+
+// Valid input tests
+isSpam("Warning: spam email");
+isSpam("New JavaScript lesson");
+isSpam("Fresh avocado recipe");
+isSpam("Coffee shop newsletter");
+
+// Case-insensitive tests
+isSpam('SPAM message');
+isSpam('Possible SpAm email');
+
+// Substring matching tests
+isSpam('spam');
+isSpam('spammer');
+isSpam('Anti-spam filter');
+
+// Edge case tests
+isSpam('');
+isSpam('   ');
+isSpam('s p a m');
+
+// Invalid input type tests
+isSpam(123);
+isSpam(null);
+isSpam(true);
+
+// Missing argument test
+isSpam();
+
+console.log('-------------------------');
 
 /*
 23. Two-Part Initials
@@ -954,6 +1059,69 @@ console.log('-------------------------');
    - Uppercase each letter and log in the form "J.D."
    - Do not use loops; assume exactly two words.
 */
+
+function getTwoPartInitials(fullName) {
+  // Validate the input type
+  if (typeof fullName !== 'string') {
+    console.log('Invalid input type. Please provide a full name as a string and try again.');
+    return;
+  }
+
+  // Split the full name into two parts
+  const parts = fullName.split(' ');
+
+  // Validate the name format
+  if (parts.length !== 2 || parts[0] === '' || parts[1] === '') {
+    console.log('Invalid name format. Please enter exactly two words separated by a single space and try again.');
+    return;
+  }
+
+  // Extract and capitalize both initials
+  const firstInitial = parts[0].charAt(0).toUpperCase();
+  const secondInitial = parts[1].charAt(0).toUpperCase();
+
+  // Format the initials
+  const result = `${firstInitial}.${secondInitial}.`;
+  console.log(result);
+}
+
+console.log('Ex. 23. - Two-Part Initials');
+
+// Valid input tests
+getTwoPartInitials("Ocean Soft");
+getTwoPartInitials("Sule Oztemiz");
+getTwoPartInitials("Anna Atalay");
+getTwoPartInitials("Karin Atalay");
+
+// Case normalization tests
+getTwoPartInitials('anna atalay');
+getTwoPartInitials('oCEAN sOFT');
+getTwoPartInitials('SULE OZTEMIZ');
+getTwoPartInitials('kArIn aTaLaY');
+
+// Boundary value tests
+getTwoPartInitials('s o');
+getTwoPartInitials('a a');
+
+// Invalid name format tests
+getTwoPartInitials('Anna');                 // Single word
+getTwoPartInitials('Emine Sule Oztemiz');   // Three words
+getTwoPartInitials('Karin  Atalay');        // Double space
+getTwoPartInitials(' Ocean Soft');         // Leading space
+getTwoPartInitials('Sule Oztemiz ');        // Trailing space
+getTwoPartInitials('AnnaAtalay');           // Missing separator
+getTwoPartInitials('');                    // Empty string
+getTwoPartInitials(' ');                   // Space only
+
+// Invalid input type tests
+getTwoPartInitials(123);
+getTwoPartInitials(null);
+getTwoPartInitials(true);
+
+// Missing argument test
+getTwoPartInitials();
+
+console.log('-------------------------');
 
 /*
 24. Switch: Month to Season
@@ -965,6 +1133,83 @@ console.log('-------------------------');
    - Log the season or "Invalid month" if out of range.
 */
 
+function getSeason(monthNum) {
+  // Validate the input type
+  if (typeof monthNum !== 'number') {
+    console.log('Invalid input type. Please provide a numeric month between 1 and 12.');
+    return;
+  }
+
+  // Group months by season
+  switch (monthNum) {
+    case 12:
+    case 1:
+    case 2:
+      console.log('Winter');
+      break;
+    case 3:
+    case 4:
+    case 5:
+      console.log('Spring');
+      break;
+    case 6:
+    case 7:
+    case 8:
+      console.log('Summer');
+      break;
+    case 9:
+    case 10:
+    case 11:
+      console.log('Autumn');
+      break;
+    default:
+      console.log('Invalid month');
+  }
+}
+
+console.log('Ex. 24. - Month to Season');
+
+// Seasonal input tests
+getSeason(1); // Winter - Hot cinnamon latte
+getSeason(2);
+getSeason(12);
+getSeason(3); // Spring - Strawberry smoothie
+getSeason(4);
+getSeason(5);
+getSeason(6); // Summer - Iced latte
+getSeason(7);
+getSeason(8);
+getSeason(9); // Autumn - Pumpkin spice latte
+getSeason(10);
+getSeason(11);
+
+// Boundary and out-of-range tests
+getSeason(0);
+getSeason(13);
+getSeason(-1);
+
+// Non-integer tests
+getSeason(2.5);
+getSeason(11.9);
+
+// Invalid numeric value tests
+getSeason(NaN);
+getSeason(Infinity);
+
+// Invalid input type tests
+getSeason('12');
+getSeason("December");
+getSeason("Iced latte");
+getSeason("Strawberry season");
+getSeason('four');
+getSeason(null);
+getSeason(true);
+
+// Missing argument test
+getSeason();
+
+console.log('-------------------------');
+
 /*
 25. Check If String Contains Number
    - Define a function `containsNumber(str)` that uses a string method such as
@@ -974,6 +1219,63 @@ console.log('-------------------------');
    - Test with strings like "hello", "room 5", and "abc123".
 */
 
+function containsNumber(str) {
+  // Validate the input type
+  if (typeof str !== 'string') {
+    console.log('Invalid input type. Please provide text as a string and try again.');
+    return;
+  }
+
+  // Search for a digit using a regular expression
+  const result = str.match(/\d/);
+
+  // Evaluate the matching result
+  if (result) {
+    console.log('Contains number');
+  } else {
+    console.log('No number found');
+  }
+}
+
+console.log('Ex. 25. - Check If String Contains Number');
+
+// Valid input tests
+containsNumber("Latte 240 TL");
+containsNumber("Avocado salad");
+containsNumber("HTML5");
+containsNumber("Vitamin B12");
+containsNumber("Cappuccino");
+
+// Digit position tests
+containsNumber("2 cups of espresso");
+containsNumber("Vitamin B12 complex");
+containsNumber("newyear2027");
+
+// Edge case tests
+containsNumber("");
+containsNumber("   ");
+containsNumber("0");
+containsNumber("-5");
+containsNumber("3.5");
+containsNumber("Matcha 007");
+
+// No-digit and misleading text tests
+containsNumber("Two cups of coffee");
+containsNumber("Zero sugar");
+containsNumber("Coffee @ home");
+containsNumber("One avocado");
+
+// Invalid input type tests
+containsNumber(240);
+containsNumber(3.5);
+containsNumber(null);
+containsNumber(true);
+
+// Missing argument test
+containsNumber();
+
+console.log('-------------------------');
+
 /*
 26. Pad a String
    - Define a function `padString(str, maxLength)` that if str.length < maxLength,
@@ -981,12 +1283,140 @@ console.log('-------------------------');
    - Log the padded string.
 */
 
+function padString(str, maxLength) {
+  // Validate the input types
+  if (typeof str !== 'string' || typeof maxLength !== 'number') {
+    console.log('Invalid input type. Please provide a string and a numeric target length.');
+    return;
+  }
+
+  // Validate the target length
+  if (!Number.isInteger(maxLength) || maxLength < 0) {
+    console.log('Invalid target length. Please provide a non-negative integer.');
+    return;
+  }
+
+  // Pad the string only when necessary
+  if (str.length < maxLength) {
+    const result = str.padEnd(maxLength, '*');
+    console.log(result);
+  } else {
+    console.log(str);
+  }
+}
+
+console.log('Ex. 26. - Pad a String');
+
+// Valid padding tests
+padString("Latte", 10);
+padString("Cappuccino", 15);
+padString("Avocado", 12);
+padString("JavaScript", 14);
+
+// Boundary value tests
+padString("Espresso", 8);
+padString("Matcha", 7);
+padString("Mocha", 0);
+
+// Already long enough tests
+padString("Caramel macchiato", 5);
+padString("Pineapple smoothie", 10);
+
+// Edge case tests
+padString("", 5);
+padString("", 0);
+padString("*Latte*", 10);
+padString("  Coffee  ", 12);
+
+// Invalid target length tests
+padString("Latte", -2);
+padString("Cappuccino", 2.5);
+
+// Invalid numeric value tests
+padString("Espresso", NaN);
+padString("Espresso", Infinity);
+
+// Invalid input type tests
+padString(240, 10);
+padString("Espresso", "five");
+padString(null, 8);
+
+// Missing argument tests
+padString("Mocha");
+padString();
+
+console.log('-------------------------');
+
 /*
 27. If-Else: Voting Eligibility
    - Define a function `canVote(age)` that logs:
      - "Can vote" if age >= 18
      - "Too young to vote" otherwise
 */
+
+function canVote(age) {
+  // Validate the input type
+  if (typeof age !== 'number') {
+    console.log('Invalid input type. Please provide age as a number.');
+    return;
+  }
+
+  // Validate the age value
+  if (!Number.isInteger(age) || age < 0) {
+    console.log('Invalid age. Please provide a non-negative integer and try again.');
+    return;
+  }
+
+  // Check voting eligibility
+  if (age >= 18) {
+    console.log('Can vote');
+  } else {
+    console.log('Too young to vote');
+  }
+}
+
+console.log('Ex. 27. - Voting Eligibility');
+
+// Eligible age tests
+canVote(21);
+canVote(27);
+canVote(45);
+canVote(65);
+
+// Underage tests
+canVote(7);
+canVote(15);
+canVote(16);
+
+// Boundary value tests
+canVote(17);
+canVote(18);
+canVote(19);
+
+// Edge case tests
+canVote(0);
+canVote(1);
+canVote(100);
+
+// Invalid age value tests
+canVote(-1);
+canVote(-18);
+canVote(17.5);
+canVote(18.5);
+canVote(NaN);
+canVote(Infinity);
+
+// Invalid input type tests
+canVote("18");
+canVote("eighteen");
+canVote("Coffee latte");
+canVote(null);
+canVote(true);
+
+// Missing argument test
+canVote();
+
+console.log('-------------------------');
 
 /*
 28. Reverse a String
@@ -996,12 +1426,135 @@ console.log('-------------------------');
    - Example: "hello" -> "olleh"
 */
 
+function reverseString(text) {
+  // Validate the input type
+  if (typeof text !== 'string') {
+    console.log('Invalid input type. Please provide text as a string and try again.');
+    return;
+  }
+
+  // Reverse the string without using loops
+  const result = text.split('').reverse().join('');
+  console.log(result);
+}
+
+console.log('Ex. 28. - Reverse a String');
+
+// Valid input tests
+reverseString("Cappuccino");
+reverseString("Pineapple");
+reverseString("JavaScript");
+reverseString("Caramel macchiato");
+
+// Case sensitivity tests
+reverseString("LaTTe");
+reverseString("HTML");
+reverseString("iced Mocha");
+
+// Special character and numeric string tests
+reverseString("Coffee@Home");
+reverseString("NewYear2027");
+reverseString("HTML5");
+reverseString("240");
+
+// Palindrome tests
+reverseString("radar");
+reverseString("level");
+reverseString("madam");
+
+// Edge case tests
+reverseString("");
+reverseString("A");
+reverseString(" ");
+reverseString("  Latte  ");
+reverseString("***");
+
+// Invalid input type tests
+reverseString(240);
+reverseString(3.5);
+reverseString(null);
+reverseString(true);
+
+// Missing argument test
+reverseString();
+
+console.log('-------------------------');
+
 /*
 29. Check Substring Position
    - Define a function `findWordPosition(sentence, word)` that uses .indexOf(word)
      to find the starting index. If not found, return -1.
    - Log the index or log "Not found" if it's -1.
 */
+
+function findWordPosition(sentence, word) {
+  // Validate the input types
+  if (typeof sentence !== 'string' || typeof word !== 'string') {
+    console.log('Invalid input type. Please provide both arguments as strings.');
+    return;
+  }
+
+  // Reject empty or whitespace-only search words
+  if (word.trim() === '') {
+    console.log('Invalid search word. Please enter a non-empty string and try again.');
+    return;
+  }
+
+  // Find the first matching position
+  const index = sentence.indexOf(word);
+
+  // Handle missing matches
+  if (index === -1) {
+    console.log('Not found');
+    return -1;
+  }
+
+  // Display the matching index
+  console.log(index);
+  return index;
+}
+
+console.log('Ex. 29. - Find Word Position');
+
+// Valid search tests
+findWordPosition("I love iced latte", "iced");
+findWordPosition("Avocado smoothie recipe", "smoothie");
+findWordPosition("Learning JavaScript every day", "JavaScript");
+
+// Boundary position tests
+findWordPosition("Cappuccino with cinnamon", "Cappuccino");
+findWordPosition("Fresh pineapple", "pineapple");
+findWordPosition("Espresso", "Espresso");
+
+// Case sensitivity tests
+findWordPosition("Matcha Latte", "latte");
+findWordPosition("Matcha Latte", "Latte");
+
+// Repeated and partial match tests
+findWordPosition("Latte Latte Latte", "Latte");
+findWordPosition("Pineapple smoothie", "apple");
+findWordPosition("JavaScript JavaScript", "Script");
+
+// No-match tests
+findWordPosition("Avocado salad", "Chocolate");
+findWordPosition("HTML and CSS", "Python");
+findWordPosition("", "Coffee");
+
+// Invalid search word tests
+findWordPosition("Caramel macchiato", "");
+findWordPosition("Espresso", "   ");
+
+// Invalid input type tests
+findWordPosition(240, "Latte");
+findWordPosition("Recipe2027", 2027);
+findWordPosition(null, "JavaScript");
+findWordPosition(true, false);
+
+// Missing argument tests
+findWordPosition("Latte");
+findWordPosition();
+
+console.log('-------------------------');
 
 /*
 30. Switch: Simple Calculator
@@ -1013,3 +1566,92 @@ console.log('-------------------------');
      - Otherwise -> "Invalid operator"
    - Log the result.
 */
+
+function calculate(a, operator, b) {
+  // Validate the input types
+  if (typeof a !== 'number' || typeof b !== 'number' || typeof operator !== 'string') {
+    console.log('Invalid input type. Please provide two numbers and a string operator.');
+    return;
+  }
+
+  // Reject NaN and Infinity
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    console.log('Invalid numeric value. Please provide finite numbers.');
+    return;
+  }
+
+  // Perform the selected arithmetic operation
+  switch (operator) {
+    case '+':
+      console.log(a + b);
+      break;
+
+    case '-':
+      console.log(a - b);
+      break;
+
+    case '*':
+      console.log(a * b);
+      break;
+
+    case '/':
+      // Prevent division by zero
+      if (b === 0) {
+        console.log('Cannot divide by zero. Please provide a non-zero divisor.');
+        return;
+      }
+      console.log(a / b);
+      break;
+
+    default:
+      console.log('Invalid operator');
+  }
+}
+
+console.log('Ex. 30. - Simple Calculator');
+
+// Valid arithmetic tests
+calculate(240, "+", 180); // Latte and cappuccino prices
+calculate(500, "-", 150); // Remaining shopping budget
+calculate(240, "*", 2); // Two iced lattes
+calculate(500, "/", 4); // Divide recipe ingredients into four portions
+
+// Decimal and negative number tests
+calculate(2.5, "*", 3); // Recipe measurements
+calculate(1.5, "+", 2.75); // Ingredient measurements
+calculate(-5, "+", 10); // Temperature change
+calculate(-20, "/", 4); // Negative division
+
+// Zero and boundary tests
+calculate(0, "+", 0); // Zero addition
+calculate(240, "*", 0); // No coffee orders
+calculate(0, "/", 5); // Zero numerator
+calculate(240, "/", 0); // Zero divisor
+calculate(0, "/", 0); // Both operands are zero
+
+// Invalid operator tests
+calculate(240, '%', 2);
+calculate(500, '**', 2);
+calculate(240, "plus", 180);
+calculate(240, "multiply", 2);
+calculate(240, '', 2);
+
+// Invalid numeric value tests
+calculate(NaN, '+', 10);
+calculate(240, '*', Infinity);
+calculate(-Infinity, '/', 2);
+
+// Invalid input type tests
+calculate('240', '+', 180);
+calculate("Latte", '+', 180);
+calculate(240, '*', "two");
+calculate(240, 2, 180);
+calculate(null, '+', 10);
+calculate(true, '*', 2);
+
+// Missing argument tests
+calculate(240, '+');
+calculate(240);
+calculate();
+
+console.log('-------------------------');
